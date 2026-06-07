@@ -1,0 +1,25 @@
+### Login with seeded user
+POST http://localhost:8080/api/inventory/auth/login
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "password": "123456"
+}
+
+> {%
+client.global.set("accessToken", response.body.accessToken);
+client.global.set("refreshToken", response.body.refreshToken);
+%}
+
+### Get personal order summary
+GET http://localhost:8080/api/inventory/orders/my-summary
+Authorization: Bearer {{accessToken}}
+
+### Logout current user
+POST http://localhost:8080/api/inventory/auth/logout
+Authorization: Bearer {{accessToken}}
+
+### Call again after revoke, expect 401
+GET http://localhost:8080/api/inventory/orders/my-summary
+Authorization: Bearer {{accessToken}}

@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: bai3-ss20
+  datasource:
+    url: jdbc:mysql://localhost:3306/btth03_ss20?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: Aptx4869.
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    defer-datasource-initialization: true
+
+app:
+  jwt:
+    secret: inventory-jwt-secret-key-123456789012345678901234567890
+    access-token-minutes: 10
+    refresh-token-days: 3
